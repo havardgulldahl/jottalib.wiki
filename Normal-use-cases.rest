@@ -23,3 +23,29 @@ Alternatively, create or update a `netrc` file with the same information, like t
 
 **Important!** Don't change anything other than your username and your password. Save the `.netrc` file in your home directory.
 
+
+Crontab client
+---------------
+
+The **main use case** for Jottacloud customers is probably a (headless) client that works the same way as the official clients. That is, a program that automatically mirrors every file in some paths and keeps a file-by-file copy up to date in the cloud.  That way you'll get a tried and tested, cross-platform backup solution.
+
+Take a look at `jottacloudclientscanner.py` from `jottacloudclient`, which will scan through a local file tree and make sure the online tree is in sync. And when you get it up and running, add it to your `crontab` / `schtasks.exe` and enjoy some fresh air. Your files are safe! (But who knows about your cat photos)
+
+FUSE client, a.k.a. Virtual jottacloud file system
+------------------
+
+This will "mount" jottacloud as a folder on your system, allowing you to use your normal file system utilities to browse your account.
+
+*Note* Being a remote mounted folder, it won't be anywhere as snappy as a locally synchronised folder. Since everything has to go over the network, and Jottacloud never intended for this kind of use, the **performance will probably make you sad**.
+
+0. Install necessary stuff:
+
+       `pip install jottacloudclient[FUSE]`
+
+1. Create a folder where you want your Jottacloud file system:
+
+       `mkdir $HOME/jottafs`
+
+2. Run fuse **as a normal user**:
+
+       `jottafuse.py $HOME/jottafs`
