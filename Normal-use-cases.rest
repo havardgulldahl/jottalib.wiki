@@ -7,15 +7,14 @@ Setup
 
 No matter how you want to do it, you need to install and setup the `jottacloud` client.
 
-Get the client: `pip install jottacloudclient` 
+Get the client: `pip install jottacloudclient`
 
-Export your Jottacloud username and password to the running environment. Running macosx or linux, it would normally go like this:
+Export your Jottacloud username and password to the running environment. Running macosx or linux, it would normally go like this::
 
     export JOTTACLOUD_USERNAME="yourusername"
-
     export JOTTACLOUD_PASSWORD="yourpassword"
 
-Alternatively, create or update a `netrc` file with the same information, like this:
+Alternatively, create or update a `netrc` file with the same information, like this::
 
     machine jottacloud
       login **yourusername**
@@ -24,28 +23,89 @@ Alternatively, create or update a `netrc` file with the same information, like t
 **Important!** Don't change anything other than your username and your password. Save the `.netrc` file in your home directory.
 
 
-Crontab client
+I need to sync my files to JottaCloud, exactly like the official client
 ---------------
 
-The **main use case** for Jottacloud customers is probably a (headless) client that works the same way as the official clients. That is, a program that automatically mirrors every file in some paths and keeps a file-by-file copy up to date in the cloud.  That way you'll get a tried and tested, cross-platform backup solution.
+If you need something that will work exactly the same way as the official Jottacloud client -- take a look at `jottacloudclientscanner.py`, which will scan through a local file tree and make sure the online tree is in sync. And when you get it up and running, add it to your `crontab` / `schtasks.exe` and enjoy some fresh air. Your files are safe! (But who knows about your cat photos)
 
-Take a look at `jottacloudclientscanner.py` from `jottacloudclient`, which will scan through a local file tree and make sure the online tree is in sync. And when you get it up and running, add it to your `crontab` / `schtasks.exe` and enjoy some fresh air. Your files are safe! (But who knows about your cat photos)
+This is a program that automatically mirrors every file in some paths and keeps a file-by-file copy up to date in the cloud.  That way you'll get a tried and tested, cross-platform backup solution.
 
-FUSE client, a.k.a. Virtual jottacloud file system
+
+Example: Run the sync program every night
+
+1. Run `crontab -l`
+2. Add `@nightly jottacloudclientscanner.py /path/to/your/folder`
+3. Relax, your files are safe.
+
+
+Works on Windows, OS X, Synology and Linux.
+
+
+
+
+I want a virtual jottacloud file system
 ------------------
 
 This will "mount" jottacloud as a folder on your system, allowing you to use your normal file system utilities to browse your account.
 
 *Note* Being a remote mounted folder, it won't be anywhere as snappy as a locally synchronised folder. Since everything has to go over the network, and Jottacloud never intended for this kind of use, the **performance will probably make you sad**.
 
-0. Install necessary stuff:
+0. Install necessary stuff::
 
        `pip install jottacloudclient[FUSE]`
 
-1. Create a folder where you want your Jottacloud file system:
+1. Create a folder where you want your Jottacloud file system::
 
        `mkdir $HOME/jottafs`
 
-2. Run fuse **as a normal user**:
+2. Run fuse **as a normal user**::
 
        `jottafuse.py $HOME/jottafs`
+
+
+Extras: Transparent encryption
+^^^^^^
+
+Since this is a normal file system, the possibilities are endless. But here's one, cool thing. Run `encfs` on top of `jottafuse.py`, and you'll get an encrypted backup with no hassle. This way even JottaCloud won't be able to see your files.
+
+
+Works on OS X, Synology and Linux.
+
+
+
+
+I want a drop folder, so everything I put there is stored automatically
+------------------
+
+Run `jottacloudclientmonitor.py`.
+
+Works on Windows, OS X, Synology and Linux.
+
+
+
+I want to integrate with the duplicity backup program
+------------------
+
+At least one user has managed to `integrate JottaCloud with duplicity`_. (`Duplicity is a backup program`_)
+ Please submit a Pull request with a description if you know it!
+
+
+.. _integrate JottaCloud with duplicity: https://github.com/havardgulldahl/jottalib/issues/16#issuecomment-106401703
+.. _Duplicity is a backup program: http://duplicity.nongnu.org/
+
+Works on OS X and Linux. Might work on synology.
+
+
+
+
+I have a file and I need to share it quickly
+---------
+
+Take a look at `jottashare.py`. It's a simple command line script to easily upload and share a file at a public, secret URI
+
+Usage::
+
+	jottashare.py <some great file you need to share>
+
+Works on Windows, OS X, Synology and Linux.
+
