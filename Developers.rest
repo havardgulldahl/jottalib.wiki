@@ -1,7 +1,8 @@
 Developer documentation
 =======================
 
-
+The Jottacloud protocol explained
+------------
 
 QT models
 ------------
