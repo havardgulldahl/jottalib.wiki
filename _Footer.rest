@@ -1,6 +1,2 @@
-`Normal users`_ 
-`Developers`_
-
-
-.. _Normal users: 
-.. _Developers: 
+Jump to: [[Documentation for users|Normal use cases]] ||
+[[Documentation for developers|Developers]]
