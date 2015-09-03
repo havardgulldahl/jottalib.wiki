@@ -1,8 +1,12 @@
 Developer documentation
 =======================
 
+Details of all command line tools
+------------------------------------
+
+
 The Jottacloud protocol explained
-------------
+------------------------------------
 
 QT models
 ------------
