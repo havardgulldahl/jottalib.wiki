@@ -1,0 +1,25 @@
+Question time!
+=======================
+
+
+Does it work?
+  Yes. Terabytes of data has already been backed up by this tool. If something doesn't work, please `file a bug report`_
+
+
+Is it legal?
+  Yes. The authors of this program sincerely believe so. The *founder of JottaCloud* has `explicitly encouraged API usage`_ (`screenshot1`_, `screenshot2`_), and reverse engineering is explicitly permitted by Norwegian law.
+
+
+Will I get something for free?
+  No. You need a valid, non-blocked account at JottaCloud (or a white label partner).
+
+
+Does it work on windows?
+  Yes, some of the tools run just fine on that platform. `Read the docs`_
+
+
+.. _file a bug report: https://github.com/havardgulldahl/jottalib/issues/new
+.. _Read the docs: Normal-use-cases
+.. _explicitly encouraged api usage: http://forum.jotta.no/jotta/topics/api_http#reply_4231113
+.. _screenshot1: images/founder-explains-api.png
+.. _screenshot2: images/reverse-engineering-allowed.png
