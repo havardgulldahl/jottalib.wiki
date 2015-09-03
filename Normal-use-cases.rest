@@ -4,7 +4,7 @@ Different jottacloud tools and ways to use them
 
 This project supports different ways of using your JottaCloud account. Below, we'll take you through the options you have as a normal user. (`Developers, look here`_)
 
-.. _Developers, look here: Developers.rest
+.. _Developers, look here: Developers
 
 
 I need to sync my files to JottaCloud, exactly like the official client does
