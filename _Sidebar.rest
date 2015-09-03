@@ -17,8 +17,10 @@ Normal users
 Developers
 ============
 
-- `Sync files <Developers#jottacloudclientscanner>`_
-- `jottalib API <Developers#jottacloudclientscanner>`_
-- `JottaCloud API <Developers#jottacloudclientscanner>`_
-- `Qt model <Developers#jottacloudclientscanner>`_
+- `Sync <Developers#jottacloudclientscanner>`_
+- `FUSE <Developers#jottafuse>`_
+- `Drop <Developers#jottacludclientmonitor>`_
+- `jottalib API <Developers#the-jottalib-api>`_
+- `Qt model <Developers#qt-models>`_
+- `JottaCloud protocol <Developers#the-jottacloud-protocol-explained>`_
 
