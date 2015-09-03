@@ -1,17 +1,24 @@
 Intro
 =========
 
-- `Start <Home.rest>`_
-- `Questions? <FAQ.rest>`_
+- `Start <Home>`_
+- `Questions? <FAQ>`_
 
 
 Normal users
 ===============
 
-- `jottacloudclientscanner <Normal-use-cases.rest#jottacloudclientscanner>`_
++ `Sync backup <Normal-use-cases#i-need-to-sync-my-files-to-jottacloud-exactly-like-the-official-client-does>`_
++ `Virtual disk <Normal-use-cases#i-want-a-virtual-jottacloud-file-system-so-all-my-files-look-like-a-disk-drive>`_
++ `Drop folder <Normal-use-cases#i-want-a-drop-folder-so-everything-i-put-there-is-stored-automatically-in-the-cloud>`_
++ `Share a file <Normal-use-cases#i-have-a-file-here-and-i-want-to-share-it-online>`_
++ `Duplicity backup <Normal-use-cases#i-want-to-integrate-with-the-duplicity-backup-program>`_
 
 Developers
 ============
 
-- `jottacloudclientscanner.py <Developers.rest#jottacloudclientscanner>`_
+- `Sync files <Developers#jottacloudclientscanner>`_
+- `jottalib API <Developers#jottacloudclientscanner>`_
+- `JottaCloud API <Developers#jottacloudclientscanner>`_
+- `Qt model <Developers#jottacloudclientscanner>`_
 
