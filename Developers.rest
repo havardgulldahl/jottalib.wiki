@@ -4,13 +4,38 @@ Developer documentation
 Details of all command line tools
 ------------------------------------
 
+jottafuse
+^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-The Jottacloud protocol explained
+jottacloudclientscanner
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+jottacludclientmonitor
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+
+The Jottalib API
 ------------------------------------
+
+*A lot of words to describe spirit and method, and* `a link to the docs <https://pythonhosted.org/jottalib/JFS.m.html>`_
+
 
 QT models
 ------------
 
-Take a look at `jottalib.qt`, where you'll find a JFSModel(QtGui.QStandardItemModel) class and various JFSNode(QtGui.QStandardItem) classes to match the jottacloud api. Using these classes you'll hopefully be able to focus on the UI/UX and leave the plumbing to jottalib.
+The project aims to supply a fully-functional ``QStandardItemModel`` for easy `pyqt4 programming`_.
 
-Remember to `pip install jottalib[Qt]` first.
+Take a look at ``jottalib.qt``, where you'll find a ``JFSModel(QtGui.QStandardItemModel)`` class and various JFSNode(QtGui.QStandardItem) classes to match the jottacloud api. `Using these classes`_ you'll hopefully be able to focus on the UI/UX and leave the plumbing to jottalib.
+
+**Note!** By default, the ``pyqt`` is an optional dependency. You have to install it explicitly::
+
+  pip install jottalib[Qt]
+
+
+.. _pyqt4 programming: http://pyqt.sourceforge.net/Docs/PyQt4/qstandarditemmodel.html
+.. _Using these classes: https://pythonhosted.org/jottalib/qt.m.html
+
+The Jottacloud protocol explained
+------------------------------------
+
