@@ -18,6 +18,13 @@ Does it work on windows?
   Yes, some of the tools run just fine on that platform. `Read the docs`_
 
 
+Why isn't my question answered?
+  Because no-one asked it. Please *edit this text* or `file a bug report`_.
+
+
+
+
+
 .. _file a bug report: https://github.com/havardgulldahl/jottalib/issues/new
 .. _Read the docs: Normal-use-cases
 .. _explicitly encouraged api usage: http://forum.jotta.no/jotta/topics/api_http#reply_4231113
