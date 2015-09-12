@@ -110,11 +110,13 @@ I want a drop folder, so everything I put there is stored automatically in the c
 
 *This works on Windows, OS X, Synology and Linux.*
 
-  1. Run ``jottacloudclientmonitor.py <some folder>``.
+This provides some of the same functionality to the **FUSE** mode mentioned above, but will be faster. And if FUSE is not available (e.g. on Windows), or not allowed (e.g. because security), this would be a nice alternative.
 
-  2. Drop or copy your stuff into that folder.
+1. Run ``jottacloudclientmonitor.py <some folder>``.
 
-  3. Have a nice cup of tea.
+2. Drop or copy your stuff into that folder.
+
+3. Have a nice cup of tea.
 
 How to set up
 ^^^^^^^^^^^^^^^^^^
