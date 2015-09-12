@@ -7,12 +7,93 @@ Details of all command line tools
 jottafuse
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+How to set up
+##########################
+
+Remember to get this package::
+
+  pip install jottacloudclient[FUSE]
+
+
+
+
+How it works
+#############
+
+
 jottacloudclientscanner
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+A cli friendly sync client for `JottaCloud`_.
+
+It will sync your directory tree with JottaCloud, just like the official client does.
+
+
+Run ``jottacloudclientscanner.py`` at some interval::
+
+    python jottacloudclientscanner.py <top dir of your local tree> <the mount point on jottacloud>
+
+
+The *top dir* is just an existing directory on your system that you want to backup.
+
+
+The *mount point* is a path on JottaCloud. It's put together from a combination of **an existing device name**, **an existing backupdir** and **a folder name** (that will be created if it doesn't exist). Like this: `/<devicename>/<backupdir>/<foldername>`
+
+Example::
+
+    python jottacloudclientscanner.py /mnt/pictures /mybox/backup/pictures
+
+How to set up
+##########################
+
+Remember to get this package::
+
+  pip install jottacloudclient[scanner]
+
+
+How it works
+#############
+
+The basic operation on the JottaCloud servers is to *make file level backups*. Unlike data-level protocols like ``rsync``, the JottaCloud protocol does not seem to support `delta encoding`_, so file syncing needs to happen by copying the full file content.
+
+To determine if a file needs to be updated, **Jotta Cloud Client** will compare the `md5 hash`_ of the local file with the one that the JottaCloud server reports. If the hashes differ, the client will upload the file. This is akin to how the official JottaCloud client works.
+
+
+.. _JottaCloud: http://jottacloud.com/
+.. _delta encoding: http://en.wikipedia.org/wiki/Delta_encoding
+.. _md5 hash: http://en.wikipedia.org/wiki/MD5
+
+
+Fine-tuning to your needs
+--------------------------
+
+There are several ways where you can adapt this tool to your setup. Let's look at how.
+
+Local checksum cache
+  Install
+
+--no-checksum
+
+
 
 jottacludclientmonitor
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+TBD
+
+How to set up
+##########################
+
+Remember to get this package::
+
+  pip install jottacloudclient[monitor]
+
+
+How it works
+#############
+
+
+TBD
 
 
 The Jottalib API
@@ -39,3 +120,31 @@ Take a look at ``jottalib.qt``, where you'll find a ``JFSModel(QtGui.QStandardIt
 The Jottacloud protocol explained
 ------------------------------------
 
+
+
+
+
+
+But it's not finished!
+------------------------------------
+
+
+But it's not very advanced!
+------------------------------------
+
+
+Geez, you should've added *super bright idea* already!
+------------------------------------------------------------------------
+
+
+Want to help out? Great! You have several options to get started.
+
+1. Look for `low hanging fruit`_ in the reported issues.
+2. As about in the `dev channel`_ to figure out where to begin
+3. Flesh out details on what you miss in a `new bug report`_
+4. `Fork the code`_ and add the features you miss. Then, submit a pull request and smile! You're contributing to the world!
+
+.. _low hanging fruit: https://github.com/havardgulldahl/jottalib/labels/help%20wanted
+.. _dev channel: https://gitter.im/havardgulldahl/jottalib
+.. _new bug report: https://github.com/havardgulldahl/jottalib/issues/new
+.. _Fork the code: https://github.com/havardgulldahl/jottalib/

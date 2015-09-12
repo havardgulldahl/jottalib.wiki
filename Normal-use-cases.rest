@@ -4,6 +4,11 @@ Different jottacloud tools and ways to use them
 
 This project supports different ways of using your JottaCloud account. Below, we'll take you through the options you have as a normal user. (`Developers, look here`_)
 
+First, install and setup the `jottacloud` client::
+
+  pip install jottacloudclient
+
+
 .. _Developers, look here: Developers
 
 
@@ -16,9 +21,7 @@ If you need something that will work exactly the same way as the official Jottac
 
 This is a program that automatically mirrors every file in some paths and keeps a file-by-file copy up to date in the cloud.  That way you'll get a tried and tested, cross-platform backup solution. And all your files is accessible online at jottacloud.com, as well as from the official JottaCloud clients. You could run this manually, or at a schedule, as often as you like.
 
-
 **Beware!** This really syncs your file tree, so if you delete a file locally, it'll disappear from JottaCloud, as well. (But you might be able to recover it by looking it up on http://jottacloud.com).
-
 
 What it looks like
 ^^^^^^^^^^^^^^^^^^
@@ -26,6 +29,14 @@ What it looks like
 .. image:: https://asciinema.org/a/5zrz870ntwx28vb0u7h2261rq.png
     :target: https://asciinema.org/a/5zrz870ntwx28vb0u7h2261rq
     :width: 85%
+
+How to set up
+^^^^^^^^^^^^^^^^^^
+
+You need to get this package::
+
+  pip install jottacloudclient[scanner]
+
 
 
 Example 1: Run the sync program every night on a Linux, OSX or Synology box
@@ -105,6 +116,14 @@ I want a drop folder, so everything I put there is stored automatically in the c
 
   3. Have a nice cup of tea.
 
+How to set up
+^^^^^^^^^^^^^^^^^^
+
+You need to get this package::
+
+  pip install jottacloudclient[monitor]
+
+
 Pro tip: Nitro boosted uploads
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -121,14 +140,10 @@ I want to integrate with the duplicity backup program
 
 *This works on Linux and OS X. Might work with Synology.*
 
-`Duplicity is a backup program`_ with support for encrypted backups with error checking and much more.
+`Duplicity is a backup program`_ with support for encrypted backups with automatic error checking and much more.
 
 
-A long standing goal is to `integrate JottaCloud with duplicity`_.  And according to reports, it can be done.
-
-
-**Please submit a pull request of this document with a description if you know how to!**
-
+A long standing goal is to `integrate JottaCloud with duplicity`_.
 
 .. _integrate JottaCloud with duplicity: https://github.com/havardgulldahl/jottalib/issues/16#issuecomment-106401703
 .. _Duplicity is a backup program: http://duplicity.nongnu.org/

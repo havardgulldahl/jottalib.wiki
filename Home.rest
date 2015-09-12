@@ -1,9 +1,7 @@
 Setup
 -----
 
-No matter how you want to do it, you need to install and setup the `jottacloud` client.
-
-Get the client: `pip install jottacloudclient`
+No matter how you want to do it, you need to tell jottalib your username and password to JottaCloud.
 
 Export your Jottacloud username and password to the running environment. Running macosx or linux, it would normally go like this::
 
