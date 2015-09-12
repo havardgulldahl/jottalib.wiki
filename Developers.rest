@@ -7,6 +7,8 @@ Details of all command line tools
 jottafuse
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+TBD
+
 How to set up
 ##########################
 
@@ -15,10 +17,11 @@ Remember to get this package::
   pip install jottacloudclient[FUSE]
 
 
-
-
 How it works
 #############
+
+
+TBD
 
 
 jottacloudclientscanner
@@ -70,10 +73,10 @@ Fine-tuning to your needs
 There are several ways where you can adapt this tool to your setup. Let's look at how.
 
 Local checksum cache
-  Install
+  On supported file systems, the program will store the calculated md5 checksum, so that next time we don't have to calculate it again.
 
 --no-checksum
-
+  This will **skip checksums altogether**, and only compare **file modification time & file size** with the backed up file. This will save a lot of time calculating the checksum, but comes at a price: We can't be certain to catch all cases where the file is modified, so the file `might` not be backed up properly.
 
 
 jottacludclientmonitor
@@ -120,7 +123,7 @@ Take a look at ``jottalib.qt``, where you'll find a ``JFSModel(QtGui.QStandardIt
 The Jottacloud protocol explained
 ------------------------------------
 
-
+TBD
 
 
 
