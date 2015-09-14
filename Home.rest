@@ -10,10 +10,10 @@ Export your Jottacloud username and password to the running environment. Running
 
 Alternatively, create or update a `netrc` file with the same information, like this::
 
-    machine jottacloud
+    machine jottacloud.com
       login **yourusername**
       password **yourpassword**
 
-**Important!** Don't change anything other than your username and your password. Save the `.netrc` file in your home directory. And **make sure noone else can read it** (e.g. `chmod 0400 $HOME/.netrc`).
+**Important!** Don't change anything other than your username and your password. Save the file in your home directory, as `.netrc` for Linux and OSX, and `_netrc` on windows. And **make sure noone else can read it** (e.g. `chmod 0400 $HOME/.netrc`).
 
 With this set up, you can start. Pick your section:
