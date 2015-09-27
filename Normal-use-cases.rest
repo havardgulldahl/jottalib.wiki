@@ -211,7 +211,7 @@ My head hurts from all this command line nonsense, isn't there a graphical utili
 
 *This will probably work on Windows, OS X and Linux.*
 
-Yeah. We hear you. Nothing *amazing* exists. Yet.
+Yeah. We hear you. Nothing *amazing* exists. Yet. (This is your shot! Make something nice and become *famous*!)
 
 There is a simple tool available, `jottagui`_, but feel free to come up with your own ideas.
 
