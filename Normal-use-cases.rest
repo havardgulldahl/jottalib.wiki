@@ -12,7 +12,7 @@ I need to sync my files to JottaCloud, exactly like the official client does
 
 *This works on Windows, OS X, Synology and Linux.*
 
-If you need something that will work exactly the same way as the official Jottacloud client -- take a look at ``jottacloudclientscanner.py``, which will scan through a local file tree and make sure the online tree is in sync. So you can run it as often as you like. And when you get it up and running, add it to your ``crontab`` / ``schtasks.exe`` and enjoy some fresh air. Your files are safe!
+If you need something that will work exactly the same way as the official Jottacloud client -- take a look at ``jotta-scanner``, which will scan through a local file tree and make sure the online tree is in sync. So you can run it as often as you like. And when you get it up and running, add it to your ``crontab`` / ``schtasks.exe`` and enjoy some fresh air. Your files are safe!
 
 This is a program that automatically mirrors every file in some paths and keeps a file-by-file copy up to date in the cloud.  That way you'll get a tried and tested, cross-platform backup solution. And all your files is accessible online at jottacloud.com, as well as from the official JottaCloud clients. You could run this manually, or at a schedule, as often as you like.
 
@@ -84,7 +84,7 @@ This will "mount" jottacloud as a folder on your system, allowing you to use you
 Extras: Transparent encryption
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Since this is a normal file system, the possibilities are endless. But here's a cool thing. Run `encfs`_ on top of ``jottafuse.py``, and you'll get an encrypted backup with no hassle. This way even JottaCloud won't be able to see your files.
+Since this is a normal file system, the possibilities are endless. But here's a cool thing. Run `encfs`_ on top of ``jotta-fuse``, and you'll get an encrypted backup with no hassle. This way even JottaCloud won't be able to see your files.
 
 
 .. _encfs: https://en.wikipedia.org/wiki/EncFS
@@ -142,7 +142,7 @@ I want to integrate with the duplicity backup program
 
 A long standing goal is to `integrate JottaCloud with duplicity`_. We're not quite there yet. For now, you have to copy the JottaCloud plugin included here, and put it in a folder where ``duplicity`` will find it::
 
-  curl https://github.com/havardgulldahl/jottalib/tree/master/src/duplicity.py?mode=raw | sudo tee /usr/bin/duplicity/
+  curl https://raw.githubusercontent.com/havardgulldahl/jottalib/master/src/duplicity-backend.py | sudo tee duplicity/backends/jottacloud_backend.py
 
 And then::
 
