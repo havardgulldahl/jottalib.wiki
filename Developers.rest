@@ -14,7 +14,7 @@ How to set up
 
 Remember to get this package::
 
-  pip install jottacloudclient[FUSE]
+  pip install jottalib[FUSE]
 
 
 How it works
@@ -32,7 +32,7 @@ A cli friendly sync client for `JottaCloud`_.
 It will sync your directory tree with JottaCloud, just like the official client does.
 
 
-Run ``jottacloudclientscanner.py`` at some interval::
+Run ``jotta-scanner`` at some interval::
 
     python jottacloudclientscanner.py <top dir of your local tree> <the mount point on jottacloud>
 
@@ -44,14 +44,14 @@ The *mount point* is a path on JottaCloud. It's put together from a combination 
 
 Example::
 
-    python jottacloudclientscanner.py /mnt/pictures /mybox/backup/pictures
+    python jotta-scanner /mnt/pictures /mybox/backup/pictures
 
 How to set up
 ##########################
 
 Remember to get this package::
 
-  pip install jottacloudclient[scanner]
+  pip install jottalib[scanner]
 
 
 How it works
@@ -89,7 +89,7 @@ How to set up
 
 Remember to get this package::
 
-  pip install jottacloudclient[monitor]
+  pip install jottalib[monitor]
 
 
 How it works

@@ -4,11 +4,6 @@ Different jottacloud tools and ways to use them
 
 This project supports different ways of using your JottaCloud account. Below, we'll take you through the options you have as a normal user. (`Developers, look here`_)
 
-First, install and setup the `jottacloud` client::
-
-  pip install jottacloudclient
-
-
 .. _Developers, look here: Developers
 
 
@@ -35,7 +30,7 @@ How to set up
 
 You need to get this package::
 
-  pip install jottacloudclient[scanner]
+  pip install jottalib[scanner]
 
 
 
@@ -43,7 +38,7 @@ Example 1: Run the sync program every night on a Linux, OSX or Synology box
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 1. Run ``crontab -l``
-2. Add ``@nightly jottacloudclientscanner.py /path/to/your/folder`` and save the file
+2. Add ``@nightly jotta-scanner /path/to/your/folder`` and save the file
 3. Relax, your files are safe.
 
 
@@ -74,7 +69,7 @@ This will "mount" jottacloud as a folder on your system, allowing you to use you
 
 1. Install necessary stuff::
 
-       pip install jottacloudclient[FUSE]
+       pip install jottalib[FUSE]
 
 2. Create a folder where you want your Jottacloud file system::
 
@@ -82,7 +77,7 @@ This will "mount" jottacloud as a folder on your system, allowing you to use you
 
 3. Run fuse **as a normal user**::
 
-       jottafuse.py $HOME/jottafs
+       jotta-fuse $HOME/jottafs
 
 
 
@@ -112,7 +107,7 @@ I want a drop folder, so everything I put there is stored automatically in the c
 
 This provides some of the same functionality to the **FUSE** mode mentioned above, but will be faster. And if FUSE is not available (e.g. on Windows), or not allowed (e.g. because security), this would be a nice alternative.
 
-1. Run ``jottacloudclientmonitor.py <some folder>``.
+1. Run ``jotta-monitor <some folder>``.
 
 2. Drop or copy your stuff into that folder.
 
@@ -123,7 +118,7 @@ How to set up
 
 You need to get this package::
 
-  pip install jottacloudclient[monitor]
+  pip install jottalib[monitor]
 
 
 Pro tip: Nitro boosted uploads
@@ -145,7 +140,15 @@ I want to integrate with the duplicity backup program
 `Duplicity is a backup program`_ with support for encrypted backups with automatic error checking and much more.
 
 
-A long standing goal is to `integrate JottaCloud with duplicity`_.
+A long standing goal is to `integrate JottaCloud with duplicity`_. We're not quite there yet. For now, you have to copy the JottaCloud plugin included here, and put it in a folder where ``duplicity`` will find it::
+
+  curl https://github.com/havardgulldahl/jottalib/tree/master/src/duplicity.py?mode=raw | sudo tee /usr/bin/duplicity/
+
+And then::
+
+  duplicity ..
+
+
 
 .. _integrate JottaCloud with duplicity: https://github.com/havardgulldahl/jottalib/issues/16#issuecomment-106401703
 .. _Duplicity is a backup program: http://duplicity.nongnu.org/
@@ -157,11 +160,11 @@ I have a file here, and I want to share it online
 
 *This works on Windows, OS X, Synology and Linux.*
 
-Take a look at ``jottashare.py``. It's a simple command line script to easily upload and share a file at a public, secret URI
+Easily upload and share a file at a public, secret URI
 
 Usage::
 
-	jottashare.py <some great file you need to share>
+	jotta-share <some great file you need to share>
 
 If the command succeeds, you'll get back a public, shareable url that points to your data on jottacloud.com
 
@@ -171,3 +174,45 @@ What it looks like
 .. image:: https://asciinema.org/a/cvguybtx67n8fyzxu8vh8rmkp.png
     :target: https://asciinema.org/a/cvguybtx67n8fyzxu8vh8rmkp
     :width: 85%
+
+
+
+
+I want to get a file or folder from backup
+--------------------------------------------------
+
+*This works on Windows, OS X, Synology and Linux.*
+
+Quickly get one or more files without any setup. This is a nice way to move files back and forth also on windows, but for a nicer experience you should look into `jotta-monitor`_.
+
+Examples::
+
+  jotta-ls                                  # get a list of files and folders
+  jotta-ls /Archive                         # list files and subfolders
+	jotta-download /Archive/my-funky-file.pdf # get a specific file
+	jotta-download /Archive/my-funky-folder   # get a whole folder
+
+
+The program will put the files or folders in your current path.
+
+.. _jotta-monitor: I want a drop folder, so everything I put there is stored automatically in the cloud
+
+What it looks like
+^^^^^^^^^^^^^^^^^^
+
+.. image:: https://asciinema.org/a/cvguybtx67n8fyzxu8vh8rmkp.png
+    :target: https://asciinema.org/a/cvguybtx67n8fyzxu8vh8rmkp
+    :width: 85%
+
+
+
+My head hurts from all this command line nonsense, isn't there a graphical utility avaliable?! Give me something to click on!
+--------------------------------------------------------------------------------------------------------------------------------
+
+*This will probably work on Windows, OS X and Linux.*
+
+Yeah. We hear you. Nothing *amazing* exists. Yet.
+
+There is a simple tool available, `jottagui`_, but feel free to come up with your own ideas.
+
+.. _jottagui: https://github.com/havardgulldahl/jottagui
