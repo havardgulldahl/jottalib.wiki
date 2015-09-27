@@ -34,7 +34,7 @@ It will sync your directory tree with JottaCloud, just like the official client 
 
 Run ``jotta-scanner`` at some interval::
 
-    python jottacloudclientscanner.py <top dir of your local tree> <the mount point on jottacloud>
+    python jotta-scanner <top dir of your local tree> <the mount point on jottacloud>
 
 
 The *top dir* is just an existing directory on your system that you want to backup.
