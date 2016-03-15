@@ -17,6 +17,9 @@ Will I get something for free?
 Does it work on windows?
   Yes, some of the tools run just fine on that platform. `Read the docs`_
 
+When using jotta-monitor to transfer large files, is there a way to monitor transfer progress?
+ [I have tried running debug (just says uploading file) and also running jotta-ls (the file is there with added .ozAzZN, however file size is -1)
+
 
 Why isn't my question answered?
   Because no-one asked it. Please *edit this text* or `file a bug report`_.
