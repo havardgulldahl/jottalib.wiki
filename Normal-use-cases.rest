@@ -142,12 +142,16 @@ I want to integrate with the duplicity backup program
 
 A long standing goal is to `integrate JottaCloud with duplicity`_. We're not quite there yet. For now, you have to copy the JottaCloud plugin included here, and put it in a folder where ``duplicity`` will find it::
 
-  curl https://raw.githubusercontent.com/havardgulldahl/jottalib/master/src/duplicity-backend.py | sudo tee duplicity/backends/jottacloud_backend.py
+```wget https://raw.githubusercontent.com/havardgulldahl/jottalib/master/src/duplicity-backend.py -O /usr/share/pyshared/duplicity/backends/jottacloud.py```
+
+Symlink it into the working dir
+```ln -s /usr/share/pyshared/duplicity/backends/jottacloud.py /usr/lib/python2.7/dist-packages/duplicity/backends/jottacloud.py```
 
 And then::
 
-  duplicity ..
+```duplicity <top folder> jotta://<remote folder>```
 
+Note: The remote folder will be created (if not existing) in the Sync folder
 
 
 .. _integrate JottaCloud with duplicity: https://github.com/havardgulldahl/jottalib/issues/16#issuecomment-106401703
