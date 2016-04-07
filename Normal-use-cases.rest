@@ -148,7 +148,8 @@ Symlink it into the working dir::
 
 	ln -s /usr/share/pyshared/duplicity/backends/jottacloudbackend.py /usr/lib/python2.7/dist-packages/duplicity/backends/jottacloudbackend.py
 
-(depending on your OS it might need to be linked to ```/usr/local/lib/python2.7/dist-packages/duplicity/backends/``` instead)
+(depending on your OS it might need to be linked to ``/usr/local/lib/python2.7/dist-packages/duplicity/backends/`` instead)
+
 And then::
 
 	duplicity <top folder> jotta://<remote folder>
