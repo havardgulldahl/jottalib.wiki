@@ -154,7 +154,7 @@ And then::
 
 	duplicity <top folder> jotta://<remote folder>
 
-Note: The remote folder will be created (if not existing) in the Sync folder
+Note: The remote folder will be created (if not existing) in the Archive folder
 
 
 .. _integrate JottaCloud with duplicity: https://github.com/havardgulldahl/jottalib/issues/16#issuecomment-106401703
