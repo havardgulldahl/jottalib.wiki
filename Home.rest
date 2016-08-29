@@ -16,4 +16,6 @@ Alternatively, create or update a `netrc` file with the same information, like t
 
 **Important!** Don't change anything other than your username and your password. Save the file in your home directory, as `.netrc` for Linux and OSX, and `_netrc` on windows. And **make sure noone else can read it** (e.g. `chmod 0400 $HOME/.netrc`).
 
+If you are running Windows you might have to update the %HOME% variable.
+
 With this set up, you can start. Pick your section:
