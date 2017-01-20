@@ -32,6 +32,9 @@ You need to get this package::
 
   pip install jottalib[scanner]
 
+Basic usage
+~~~~~~~~~~~~~~~
+jotta-scanner /path/to/your/folder /Jotta/{Sync|Archive|Backup}/yourexistingdirectory
 
 
 Example 1: Run the sync program every night on a Linux, OSX or Synology box
